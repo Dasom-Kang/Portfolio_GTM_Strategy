@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="ko" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">강다솜 | B2B Marketing & GTM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* ── TOKENS ──────────────────────────────────────── */
+:root {
+  --bg:        #ffffff;
+  --bg-card:   #f8f9fc;
+  --bg-raised: #eef0f6;
+  --tx:        #0f1628;
+  --tx2:       #4a5370;
+  --tx3:       #5e6680;
+  --gold:      oklch(0.34 0.18 255);
+  --gold-dim:  oklch(0.34 0.18 255 / 0.08);
+  --gold-line: oklch(0.34 0.18 255 / 0.20);
+  --mint:      oklch(0.34 0.14 255);
+  --mint-dim:  oklch(0.34 0.14 255 / 0.08);
+  --mint-line: oklch(0.34 0.14 255 / 0.20);
+  --br:        rgba(15,22,60,0.09);
+  --br2:       rgba(15,22,60,0.15);
+  --r:         6px;
+}
+
+/* ── RESET ───────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Pretendard Variable', 'Pretendard', 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+:lang(ko) { word-break: keep-all; }
+:lang(en) .hero-bio p { word-break: normal; white-space: normal; }
+
+/* ── NAV ─────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 54px;
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: oklch(0.34 0.18 255);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  transition: background 0.35s, border-color 0.35s;
+}
+nav.scrolled {
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom-color: var(--br);
+}
+.nav-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: color 0.35s;
+}
+nav.scrolled .nav-name { color: var(--tx); }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: #ffffff; }
+nav.scrolled .nav-links a { color: var(--tx2); }
+nav.scrolled .nav-links a:hover { color: var(--tx); }
+.nav-links a.active { color: var(--gold); font-weight: 600; }
+
+/* ── LANG TOGGLE ─────────────────────────────── */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 20px;
+  padding: 3px 4px;
+  margin-left: 1.5rem;
+  flex-shrink: 0;
+}
+nav.scrolled .lang-toggle {
+  background: rgba(15,22,60,0.06);
+  border-color: var(--br2);
+}
+.lang-btn {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.55);
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  padding: 3px 9px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  line-height: 1;
+}
+nav.scrolled .lang-btn { color: var(--tx3); }
+.lang-btn.active {
+  background: rgba(255,255,255,0.92);
+  color: oklch(0.34 0.18 255);
+}
+nav.scrolled .lang-btn.active {
+  background: var(--gold);
+  color: #fff;
+}
+
+/* ── HERO ────────────────────────────────────────── */
+.hero {
+  min-height: 100dvh;
+  padding: max(80px, 14vh) 2.5rem max(60px, 10vh);
+  position: relative;
+  background: oklch(0.18 0.18 262);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 배경 영상 */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(0.35) brightness(0.7);
+  z-index: 0;
+}
+
+/* 영상 위 반투명 오버레이 — 기존 파란 톤 유지 */
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    oklch(0.18 0.22 262 / 0.72) 0%,
+    oklch(0.28 0.18 255 / 0.55) 55%,
+    oklch(0.20 0.14 245 / 0.70) 100%);
+  z-index: 1;
+}
+
+/* Subtle ambient glow */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -10%; right: -5%;
+  width: 60vw; height: 60vw;
+  background: radial-gradient(ellipse,
+    rgba(255,255,255,0.07) 0%,
+    transparent 65%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-inner {
+  max-width: 960px;
+  width: 100%;
+  position: relative;
+  z-index: 3;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards 0.1s;
+}
+
+.hero-headline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(36px, 6.5vw, 80px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.hero-headline .hl { color: #ffffff; }
+
+.hero-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.45s;
+}
+
+.hero-bio { max-width: 600px; text-align: center; }
+
+.hero-bio p {
+  font-size: clamp(14px, 1.6vw, 16px);
+  line-height: 1.75;
+  color: rgba(255,255,255,0.82);
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.hero-bio p + p {
+  margin-top: 0.25rem;
+  color: rgba(255,255,255,0.55);
+  font-size: clamp(13px, 1.4vw, 14.5px);
+}
+
+.hero-bio strong { color: #ffffff; font-weight: 700; }
+
+.hero-tags {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  margin-top: 2rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.hero-tag {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.22);
+  padding: 5px 12px;
+  border-radius: 20px;
+  transition: background 0.2s, border-color 0.2s;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hero-tag:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.4);
+  color: #ffffff;
+}
+
+.hero-bio-main { white-space: nowrap; }
+
+.hero-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.7s;
+}
+
+.scroll-track {
+  width: 1px;
+  height: 48px;
+  background: rgba(255,255,255,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-track::after {
+  content: '';
+  position: absolute;
+  top: -100%; left: 0;
+  width: 100%; height: 50%;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.7));
+  animation: scrollDrop 2s ease-in-out infinite;
+}
+
+.scroll-lbl {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  writing-mode: vertical-rl;
+}
+
+/* ── SECTION LAYOUT ──────────────────────────────── */
+.section-wrap { padding: 100px 2.5rem; }
+.section-inner { max-width: 860px; margin: 0 auto; }
+
+.s-eyebrow {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+.s-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--tx);
+}
+.s-sub {
+  font-size: 15px;
+  color: var(--tx2);
+  letter-spacing: -0.01em;
+  line-height: 1.75;
+  margin-top: 0.85rem;
+  max-width: 720px;
+}
+.s-head { margin-bottom: 3.5rem; }
+
+/* ── EXPERIENCE ──────────────────────────────────── */
+.exp-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 3rem;
+  padding: 2.25rem 0;
+  border-bottom: 1px solid var(--br);
+}
+.exp-item:first-child { padding-top: 0; }
+.exp-item:last-child { border-bottom: none; }
+.exp-item:hover .exp-company { color: var(--gold); transition: color 0.2s ease; }
+.exp-item .exp-right { transition: transform 0.25s cubic-bezier(0.4,0,0.2,1); }
+.exp-item:hover .exp-right { transform: translateX(4px); }
+
+.exp-period {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  color: var(--tx2);
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+.exp-company {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tx);
+  letter-spacing: -0.01em;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.exp-team {
+  font-size: 13px;
+  color: var(--tx2);
+  letter-spacing: -0.01em;
+}
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+.exp-tag {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-line);
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+.exp-desc {
+  font-size: 14px;
+  color: var(--tx2);
+  letter-spacing: -0.01em;
+  line-height: 1.8;
+}
+.exp-desc strong { font-weight: 600; color: var(--tx); }
+
+/* ── KEY PROJECT BAND ────────────────────────────── */
+.kp-band {
+  padding: 0 2.5rem;
+  border-top: 1px solid var(--br);
+}
+.kp-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 0 0;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.kp-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.kp-rule { flex: 1; height: 1px; background: var(--br); }
+
+/* ── TABS ────────────────────────────────────────── */
+.tab-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 3.5rem;
+}
+.tab-btn {
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--tx3);
+  background: var(--bg-card);
+  border: 1px solid var(--br);
+  border-radius: var(--r);
+  cursor: pointer;
+  padding: 1.1rem 1.25rem;
+  position: relative;
+  transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.45;
+}
+.tab-btn .tab-num {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tx3);
+  margin-bottom: 0.45rem;
+  transition: color 0.2s;
+}
+.tab-btn .tab-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--tx2);
+  transition: color 0.2s;
+}
+.tab-btn::after { display: none; }
+.tab-btn:hover:not(.active) {
+  border-color: var(--br2);
+  background: var(--bg-raised);
+}
+.tab-btn:hover:not(.active) .tab-label { color: var(--tx); }
+.tab-btn.active {
+  background: var(--bg-card);
+  border-color: var(--gold);
+  border-bottom-width: 2px;
+  box-shadow: 0 2px 16px rgba(15,22,60,0.08);
+}
+.tab-btn.active .tab-num { color: var(--gold); }
+.tab-btn.active .tab-label { color: var(--tx); font-weight: 700; }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+@media (max-width: 640px) {
+  .tab-nav { grid-template-columns: 1fr; }
+  .tab-btn { padding: 0.85rem 1rem; }
+}
+
+/* ── PROJECT INTRO ───────────────────────────────── */
+.proj-meta {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+}
+.meta-chip {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-line);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.meta-chip.neutral {
+  color: var(--tx2);
+  background: transparent;
+  border-color: var(--br2);
+}
+.proj-headline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(32px, 5.5vw, 62px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--tx);
+  margin-bottom: 1.5rem;
+}
+.proj-oneliner {
+  font-size: 15.5px;
+  color: var(--tx2);
+  letter-spacing: -0.01em;
+  line-height: 1.8;
+  max-width: 580px;
+  padding: 1.25rem 1.5rem;
+  border-left: 2px solid var(--gold);
+  margin-bottom: 2.75rem;
+}
+
+/* ── STAR BLOCKS ─────────────────────────────────── */
+.star-block { margin-bottom: 2.75rem; }
+.star-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: nowrap;
+}
+.star-ttl {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--tx);
+  white-space: nowrap;
+}
+.star-chip {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--gold);
+  padding: 3px 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* Problem grid */
+.prob-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--br);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(15,22,60,0.08);
+}
+.prob-card {
+  background: var(--bg-card);
+  padding: 1.3rem 1.4rem;
+}
+.prob-card .lbl {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tx3);
+  margin-bottom: 0.6rem;
+}
+.prob-card p {
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  line-height: 1.7;
+  color: var(--tx2);
+}
+
+/* Flow */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--br);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-top: 1.25rem;
+}
+.flow-step {
+  background: var(--bg-card);
+  padding: 1.3rem 1rem;
+  text-align: center;
+  transition: background 0.2s;
+  border: 1px solid var(--br);
+}
+.flow-step:hover { background: var(--bg-raised); }
+.flow-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.45rem;
+}
+.flow-text {
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--tx);
+  line-height: 1.45;
+}
+
+/* Rationale */
+.rationale {
+  background: var(--bg-card);
+  border: 1px solid var(--br);
+  border-radius: var(--r);
+  padding: 1.5rem 1.6rem;
+  margin-top: 1.25rem;
+  box-shadow: 0 2px 16px rgba(15,22,60,0.08);
+}
+.rat-items { display: flex; flex-direction: column; gap: 1.1rem; }
+.rat-item { display: flex; gap: 1.1rem; align-items: flex-start; }
+.rat-n {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.rat-item p {
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  line-height: 1.75;
+  color: var(--tx2);
+}
+
+/* ── INNER SECTION ───────────────────────────────── */
+.t-section {
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--br);
+}
+.t-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.t-icon { width: 20px; height: 20px; color: var(--gold); flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── ACTION BLOCKS ───────────────────────────────── */
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--br);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(15,22,60,0.10);
+}
+.action-item {
+  background: var(--bg-card);
+  padding: 1.5rem 1.6rem;
+  border-left: 2px solid var(--gold);
+  transition: background 0.2s, border-left-width 0.2s, padding-left 0.2s, box-shadow 0.2s;
+}
+.action-item:hover { background: var(--bg-raised); border-left-width: 4px; padding-left: calc(1.6rem - 2px); box-shadow: 0 2px 16px rgba(15,22,60,0.08); }
+.action-hd {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+.action-n {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.action-ttl {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--tx);
+}
+.action-contrib {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  color: var(--tx2);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.action-body {
+  font-size: 14px;
+  color: var(--tx2);
+  letter-spacing: -0.01em;
+  line-height: 1.8;
+  padding-left: 2.25rem;
+}
+.action-body ul { list-style: none; }
+.action-body ul li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: 0.4rem;
+  font-size: 13.5px;
+  color: var(--tx2);
+}
+.action-body ul li::before { content: '—'; position: absolute; left: 0; color: var(--tx3); }
+
+/* Cert list */
+.cert-list { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.9rem; }
+.cert-item { display: flex; align-items: center; gap: 0.75rem; font-size: 13.5px; letter-spacing: -0.02em; color: var(--tx); }
+.cert-yr { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; color: var(--tx3); min-width: 36px; }
+.cert-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+/* Content links */
+.clinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+.clink {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--br);
+  border-radius: var(--r);
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.clink:hover { border-color: var(--gold-line); background: oklch(0.48 0.22 252 / 0.05); }
+.clink-ico { width: 14px; height: 14px; color: var(--tx3); flex-shrink: 0; transition: color 0.2s; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.clink:hover .clink-ico { color: var(--gold); }
+.clink-txt { font-size: 12.5px; letter-spacing: -0.02em; color: var(--tx); line-height: 1.35; }
+.clink-type { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; color: var(--tx3); display: block; margin-top: 1px; }
+
+/* ── RESULT ──────────────────────────────────────── */
+.result-zone {
+  background: #eef2fc;
+  border: 1px solid var(--br);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--r);
+  padding: 2.5rem;
+  box-shadow: 0 4px 32px rgba(15,22,60,0.08);
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--br);
+}
+.stat-item { position: relative; padding-bottom: 12px; }
+.stat-bar {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  background: var(--gold);
+  width: 0%;
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+.stat-item.bar-filled .stat-bar { width: 100%; }
+.stat-n {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(60px, 9vw, 90px);
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+.stat-lbl {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--tx);
+  line-height: 1.35;
+}
+.stat-ctx {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  color: var(--tx2);
+  margin-top: 0.25rem;
+  display: block;
+}
+.result-note {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  color: var(--tx2);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.01em;
+}
+.result-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--br);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.result-card { background: var(--bg-raised); padding: 1.35rem 1.4rem; }
+.result-card-title { font-size: 13px; font-weight: 600; letter-spacing: -0.025em; color: var(--tx); margin-bottom: 0.75rem; }
+.result-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.result-list li {
+  position: relative; padding-left: 1rem;
+  font-size: 13px; letter-spacing: 0; color: var(--tx2); line-height: 1.65;
+}
+.result-list li::before { content: '—'; position: absolute; left: 0; color: var(--tx3); }
+
+/* ── LEARNING ────────────────────────────────────── */
+.learning-list { display: flex; flex-direction: column; }
+.learning-item {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--br);
+}
+.learning-item:last-child { border-bottom: none; }
+.learning-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--tx3);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  transition: color 0.25s;
+}
+.learning-item:hover .learning-num { color: var(--gold); }
+.learning-txt {
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+  line-height: 1.8;
+  color: var(--tx2);
+  padding-top: 0.1rem;
+}
+.learning-txt strong { font-weight: 600; color: var(--tx); }
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer {
+  padding: 3rem 2.5rem;
+  border-top: 1px solid var(--br);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+footer p {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  color: var(--tx3);
+}
+
+
+
+/* ── SCROLL PROGRESS ─────────────────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--gold);
+  z-index: 200;
+  transition: width 0.08s linear;
+}
+/* ── ACCESSIBILITY: Focus visible ────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.tab-btn:focus-visible,
+.clink:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ── HERO HEADLINE LINES ─────────────────────────────────────────── */
+.hero-line1, .hero-line2 {
+  display: inline-block;
+  opacity: 0;
+}
+.hero-line1 { animation: lineIn 0.75s cubic-bezier(0.16,1,0.3,1) forwards 0.25s; }
+.hero-line2 { animation: lineIn 0.75s cubic-bezier(0.16,1,0.3,1) forwards 0.45s; }
+@keyframes lineIn {
+  from { opacity: 0; transform: translateY(28px) skewY(1.5deg); }
+  to   { opacity: 1; transform: translateY(0) skewY(0deg); }
+}
+/* ── ANIMATIONS ──────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+  will-change: opacity, transform;
+}
+.reveal.visible { will-change: auto; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+
+/* ── TAB SLIDE TRANSITIONS ───────────────────────────────────────── */
+@keyframes slideInFromRight { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+@keyframes slideInFromLeft  { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:translateX(0); } }
+.tab-panel.slide-in-right { animation: slideInFromRight 0.3s cubic-bezier(0.4,0,0.2,1); }
+.tab-panel.slide-in-left  { animation: slideInFromLeft  0.3s cubic-bezier(0.4,0,0.2,1); }
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+
+/* ── TABLET ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-illustration { opacity: 0.25; width: 55vw; right: -8%; }
+  .exp-item { grid-template-columns: 160px 1fr; gap: 1.5rem; }
+  .stat-grid { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+  .learning-item { gap: 1.25rem; }
+  .result-zone { padding: 1.75rem; }
+  .tab-btn { font-size: 13.5px; }
+  .section-wrap { padding: 80px 2rem; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 70px 1.25rem 3rem; min-height: 100dvh; }
+  .hero-headline { font-size: clamp(28px, 8vw, 42px); }
+  .hero-tags { flex-wrap: wrap; overflow-x: visible; justify-content: center; }
+  .hero-bio p { font-size: 14px; white-space: normal; }
+  .hero-bio-main { white-space: normal; }
+  .hero-bio p + p { font-size: 13px; }
+  .section-wrap { padding: 72px 1.5rem; }
+  nav { padding: 0 1.5rem; }
+  .kp-band { padding: 0 1.5rem; }
+  footer { padding: 2.5rem 1.5rem; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+  .prob-grid, .clinks, .result-cards { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .flow { grid-template-columns: 1fr; }
+  .learning-item { grid-template-columns: 3rem 1fr; gap: 1rem; }
+  .learning-num { font-size: 30px; }
+  .tab-btn { font-size: 13px; }
+  .result-zone { padding: 1.5rem; }
+  .proj-headline { font-size: clamp(28px, 8vw, 44px); }
+}
+
+    /* Hero illustration */
+    .hero-illustration {
+      position: absolute;
+      top: 50%; right: 2%;
+      transform: translateY(-52%);
+      width: clamp(300px, 44vw, 540px);
+      height: auto;
+      pointer-events: none;
+      opacity: 0.95;
+      z-index: 0;
+    }
+    @media (max-width: 1000px) {
+      .hero-illustration { opacity: 0.35; right: -8%; width: clamp(240px, 50vw, 400px); }
+    }
+    @media (max-width: 640px) {
+      .hero-illustration { display: none; }
+    }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="scroll-progress" id="scrollProgress"></div>
+<nav id="nav">
+  <a href="#" class="nav-name">Dasom Kang</a>
+  <div style="display:flex;align-items:center;">
+    <ul class="nav-links">
+      <li><a href="#experience" data-ko="경력" data-en="Experience">경력</a></li>
+      <li><a href="#projects" data-ko="프로젝트" data-en="Projects">프로젝트</a></li>
+    </ul>
+    <div class="lang-toggle" role="group" aria-label="Language toggle">
+      <button class="lang-btn active" id="btn-ko" onclick="switchLang('ko')" aria-pressed="true">KO</button>
+      <button class="lang-btn" id="btn-en" onclick="switchLang('en')" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <!-- 배경 영상: fabric.mp4 를 같은 폴더에 두세요 -->
+  <video class="hero-video" autoplay muted loop playsinline id="heroVideo">
+    <source src="fabric.mp4" type="video/mp4">
+  </video>
+  <script>
+    document.getElementById('heroVideo').playbackRate = 0.7;
+  </script>
+  <div class="hero-video-overlay"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">GTM &amp; Strategy</p>
+    <h1 class="hero-headline">
+      <span class="hero-line1">Strategy into Action.</span><br>
+      <span class="hero-line2">Action into <span class="hl">Results.</span></span>
+    </h1>
+    <div class="hero-bottom">
+      <div class="hero-bio">
+        <p class="hero-bio-main"
+           data-ko="전략이 실행이 되고, 실행이 성과가 되도록 하는 <strong>강다솜</strong>입니다."
+           data-en="Turning strategy into execution, and execution into results — <strong>Dasom Kang</strong>.">전략이 실행이 되고, 실행이 성과가 되도록 하는 <strong>강다솜</strong>입니다.</p>
+        <p data-ko="GTM 전략 수립부터 파트너 얼라이언스, 콘텐츠 마케팅까지 — <span style='white-space:nowrap'>End-to-End로 리드합니다.</span>"
+           data-en="From GTM strategy and partner alliances to content marketing — <span style='white-space:nowrap'>end to end.</span>">GTM 전략 수립부터 파트너 얼라이언스, 콘텐츠 마케팅까지 — <span style="white-space:nowrap">End-to-End로 리드합니다.</span></p>
+        <div class="hero-tags">
+          <span class="hero-tag">#GTM Strategy</span>
+          <span class="hero-tag">#Partner Alliance</span>
+          <span class="hero-tag">#B2B Marketing</span>
+          <span class="hero-tag">#Cross-functional Leadership</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section-wrap" id="experience">
+  <div class="section-inner">
+    <div class="s-head reveal">
+      <p class="s-eyebrow">Experience</p>
+      <h2 class="s-title" data-ko="경력" data-en="Work Experience">경력</h2>
+      <p class="s-sub" data-ko="세 곳 모두 신규 조직의 초기 멤버로 합류해, 영업·파트너십·전략 기획을 넘나들며 사업을 함께 만들었습니다." data-en="Joined each as a founding team member of a newly formed unit — spanning sales, partnerships, and strategic planning to stand up new business units from zero.">세 곳 모두 신규 조직의 초기 멤버로 합류해, 영업·파트너십·전략 기획을 넘나들며 사업을 함께 만들었습니다.</p>
+    </div>
+
+    <div class="exp-item reveal">
+      <div>
+        <span class="exp-period">2024.07 – 2026.01</span>
+        <span class="exp-company" data-ko="안랩클라우드메이트" data-en="AhnLab CloudMate">안랩클라우드메이트</span>
+        <span class="exp-team">Business Planning</span>
+      </div>
+      <div>
+        <div class="exp-tags">
+          <span class="exp-tag">GTM Strategy</span>
+          <span class="exp-tag">Brand Repositioning</span>
+          <span class="exp-tag">Partner Marketing</span>
+        </div>
+        <p class="exp-desc"
+           data-ko="AWS Alliance Lead로 AWS Partner Team과 연간 Business Plan 공동 수립, 정기적 파이프라인 리뷰 및 PSM·DGR·BD 등 타겟 세그먼트별 담당자와 공동 영업·마케팅 캠페인 수행. 파트너 등급 유지 요건·정책 관리 및 MDF (Marketing Development Funds) 전체 예산 관리(활용률 100%). <strong>MSP → AI ISV 리포지셔닝</strong> 및 산업별 GTM 메시지 수립. 홈페이지 IA·CTA 개선으로 전환율 <strong>6배 향상</strong>. 테크블로그·LinkedIn·YouTube 채널 런칭."
+           data-en="Served as AWS Alliance Lead — co-developed annual Business Plan with AWS Partner Team, ran regular pipeline reviews, and executed joint sales and marketing campaigns with PSM, DGR, and BD counterparts by target segment. Owned partner tier requirements, policy management, and full MDF (Marketing Development Funds) budget lifecycle (100% utilization). Led <strong>MSP → AI ISV repositioning</strong> and industry-specific GTM messaging. Improved website IA/CTA, achieving <strong>6× inquiry conversion</strong>. Launched tech blog, LinkedIn, and YouTube channels.">
+          AWS Alliance Lead로 AWS Partner Team과 연간 Business Plan 공동 수립, 정기적 파이프라인 리뷰 및 PSM·DGR·BD 등 타겟 세그먼트별 담당자와 공동 영업·마케팅 캠페인 수행. 파트너 등급 유지 요건·정책 관리 및 MDF 전체 예산 관리(활용률 100%). <strong>MSP → AI ISV 리포지셔닝</strong> 및 산업별 GTM 메시지 수립. 홈페이지 IA·CTA 개선으로 전환율 <strong>6배 향상</strong>. 테크블로그·LinkedIn·YouTube 채널 런칭.
+        </p>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div>
+        <span class="exp-period">2021.09 – 2024.06</span>
+        <span class="exp-company" data-ko="안랩" data-en="AhnLab">안랩</span>
+        <span class="exp-team" data-ko="클라우드사업본부" data-en="Cloud Business Division">클라우드사업본부</span>
+      </div>
+      <div>
+        <div class="exp-tags">
+          <span class="exp-tag">AWS / NCP Partnership</span>
+          <span class="exp-tag">GTM Campaign</span>
+          <span class="exp-tag">Content Marketing</span>
+        </div>
+        <p class="exp-desc"
+           data-ko="CSP(AWS, NCP) 파트너십 운영 및 공동 마케팅. 파트너십 정책·혜택 전수 파악 및 내부 부서 교육. 타겟 세그먼트(공공·제조·게임)별 GTM 캠페인 기획. 고객 사례 기반 세일즈 레퍼런스 확보 및 파트너 역량 인증 취득 지원."
+           data-en="Managed CSP (AWS, NCP) partnerships and co-marketing. Tracked partner policy and benefits end-to-end; delivered internal enablement across teams. Planned segment-specific GTM campaigns across public sector, manufacturing, and gaming. Built customer case study program and led partner capability certification.">
+          CSP(AWS, NCP) 파트너십 운영 및 공동 마케팅. 파트너십 정책·혜택 전수 파악 및 내부 부서 교육. 타겟 세그먼트(공공·제조·게임)별 GTM 캠페인 기획. 고객 사례 기반 세일즈 레퍼런스 확보 및 파트너 역량 인증 취득 지원.
+        </p>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div>
+        <span class="exp-period">2019.11 – 2021.09</span>
+        <span class="exp-company">CY</span>
+        <span class="exp-team" data-ko="클라우드영업팀" data-en="Cloud Sales">클라우드영업팀</span>
+      </div>
+      <div>
+        <div class="exp-tags">
+          <span class="exp-tag">Azure / Google Cloud</span>
+          <span class="exp-tag">MSP Sales</span>
+          <span class="exp-tag">Process Design</span>
+        </div>
+        <p class="exp-desc"
+           data-ko="클라우드 MSP 영업 및 CSP(Azure, Google Cloud) 파트너십 운영. 견적·계약·청구 영업 프로세스 체계화. 신규 고객 발굴 및 제안 영업을 통한 초기 매출 창출."
+           data-en="Launched Azure and Google Cloud partnerships from zero (onboarding, Marketplace registration, CSP operations). Structured end-to-end sales operations — quoting, contracts, and billing. Generated initial pipeline through direct B2B prospecting.">
+          클라우드 MSP 영업 및 CSP(Azure, Google Cloud) 파트너십 운영. 견적·계약·청구 영업 프로세스 체계화. 신규 고객 발굴 및 제안 영업을 통한 초기 매출 창출.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY PROJECT BAND -->
+<div class="kp-band">
+  <div class="kp-inner reveal">
+    <span class="kp-label">Key Projects</span>
+    <div class="kp-rule"></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="section-wrap" id="projects">
+  <div class="section-inner">
+
+    <div class="tab-nav reveal">
+      <button class="tab-btn active" onclick="switchTab(0)"><span class="tab-num">Project 01</span><span class="tab-label" data-ko="AWS 파트너 인증 &amp; 고객 사례 마케팅" data-en="AWS Partner Certification &amp; Case Study Marketing">AWS 파트너 인증 &amp; 고객 사례 마케팅</span></button>
+      <button class="tab-btn" onclick="switchTab(1)"><span class="tab-num">Project 02</span><span class="tab-label" data-ko="AI 솔루션 브랜드 론칭 &amp; GTM 실행" data-en="AI Solution Brand Launch &amp; GTM Execution">AI 솔루션 브랜드 론칭 &amp; GTM 실행</span></button>
+      <button class="tab-btn" onclick="switchTab(2)"><span class="tab-num">Project 03</span><span class="tab-label" data-ko="홈페이지 구축 &amp; 전환율 개선" data-en="Website Build &amp; Conversion Uplift">홈페이지 구축 &amp; 전환율 개선</span></button>
+    </div>
+
+    <!-- ─── TAB 1 ─── -->
+    <div class="tab-panel active" id="tab-panel-0">
+
+      <div class="reveal">
+        <div class="proj-meta">
+          <span class="meta-chip">AhnLab</span>
+          <span class="meta-chip neutral">2022 – 2023</span>
+          <span class="meta-chip neutral" data-ko="AWS 파트너십 · B2B 마케팅" data-en="AWS Partnership · B2B Marketing">AWS 파트너십 · B2B 마케팅</span>
+        </div>
+        <h2 class="proj-headline"
+            data-ko="인증이 신뢰가 되고,<br>신뢰가 리드가 되기까지"
+            data-en="From Certification to Trust,<br>From Trust to <span class='hl'>Pipeline</span>">인증이 신뢰가 되고,<br>신뢰가 리드가 되기까지</h2>
+        <div class="proj-oneliner"
+             data-ko="AWS 파트너 역량 인증을 단순한 자격 취득이 아닌 전략 자산으로 설계했음. 인증으로 AWS 생태계 내 공식 인지도를 확보하고, 그에 따른 MDF 혜택을 활용해 콘텐츠·프로모션을 실행하고, 실제 딜 클로즈까지 연결함."
+             data-en="Designed AWS partner certifications not as credentials, but as strategic assets — using them to unlock ecosystem visibility, execute MDF-funded content and campaigns, and drive deals to close.">
+          AWS 파트너 역량 인증을 단순한 자격 취득이 아닌 전략 자산으로 설계했음. 인증으로 AWS 생태계 내 공식 인지도를 확보하고, 그에 따른 MDF 혜택을 활용해 콘텐츠·프로모션을 실행하고, 실제 딜 클로즈까지 연결함.
+        </div>
+      </div>
+
+      <div class="star-block reveal">
+        <div class="star-row">
+          <span class="star-chip">Situation</span>
+          <span class="star-ttl" data-ko="배경 및 문제 정의" data-en="Context & Problem">배경 및 문제 정의</span>
+        </div>
+        <div class="prob-grid">
+          <div class="prob-card">
+            <p class="lbl">External</p>
+            <p data-ko="보안 MSP 역량을 증명할 공식 인증·레퍼런스 부재 → 신규 고객 영업 기회 제한" data-en="No formal certifications or customer references to prove security MSP capabilities → limited inbound sales opportunities">보안 MSP 역량을 증명할 공식 인증·레퍼런스 부재 → 신규 고객 영업 기회 제한</p>
+          </div>
+          <div class="prob-card">
+            <p class="lbl">Partner (AWS)</p>
+            <p data-ko="파트너 생태계 내 MSP 인지도 부족 → AWS Driven Deal 유입 및 AM 간 협업 기회 부족" data-en="Low visibility within the AWS partner ecosystem → insufficient AWS Driven Deal (managed referral) inflow and limited AM co-sell collaboration">파트너 생태계 내 MSP 인지도 부족 → AWS Driven Deal 유입 및 AM 간 협업 기회 부족</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="star-block reveal">
+        <div class="star-row">
+          <span class="star-chip">Task</span>
+          <span class="star-ttl" data-ko="목표 설정" data-en="Goals">목표 설정</span>
+        </div>
+        <div class="flow">
+          <div class="flow-step"><span class="flow-num">Goal 01</span><span class="flow-text" data-ko="AWS 생태계 내<br>공식 인지도 강화" data-en="Strengthen official<br>visibility in AWS ecosystem">AWS 생태계 내<br>공식 인지도 강화</span></div>
+          <div class="flow-step"><span class="flow-num">Goal 02</span><span class="flow-text" data-ko="고객 신뢰<br>확보" data-en="Build customer<br>trust &amp; references">고객 신뢰<br>확보</span></div>
+          <div class="flow-step"><span class="flow-num">Goal 03</span><span class="flow-text" data-ko="SQL 전환율<br>향상" data-en="Improve<br>SQL conversion">SQL 전환율<br>향상</span></div>
+        </div>
+      </div>
+
+      <div class="star-block reveal">
+        <div class="star-row">
+          <span class="star-chip">Strategy</span>
+          <span class="star-ttl" data-ko="전략 선택 근거" data-en="Strategic Rationale">전략 선택 근거</span>
+        </div>
+        <div class="rationale">
+          <div class="rat-items">
+            <div class="rat-item"><span class="rat-n">01</span><p data-ko="AWS 내부에서 협업 파트너 추천·선정 시 인증 카테고리 필터 기반으로 탐색 → 인증 취득 = 파트너 생태계 내 노출 확보" data-en="AWS partner searches filter by certification category — earning certifications increased discoverability within the ecosystem for co-sell opportunities.">AWS 내부에서 협업 파트너 추천·선정 시 인증 카테고리 필터 기반으로 탐색 → 인증 취득 = 파트너 생태계 내 노출 확보</p></div>
+            <div class="rat-item"><span class="rat-n">02</span><p data-ko="인증 취득 요건에 고객 사례 제출 포함 → 마케팅 자산으로 이중 활용 가능한 구조 설계. 비용 효율과 콘텐츠 신뢰도 동시 확보" data-en="Certification requirements included customer case submissions — designed content to serve dual purpose: compliance evidence and reusable marketing assets (PDF, video, press, webinar).">인증 취득 요건에 고객 사례 제출 포함 → 마케팅 자산으로 이중 활용 가능한 구조 설계. 비용 효율과 콘텐츠 신뢰도 동시 확보</p></div>
+            <div class="rat-item"><span class="rat-n">03</span><p data-ko="취득 난이도 낮은 보안 인증부터 단계적 확장 → 단기 성과와 중장기 포지셔닝 병렬 달성" data-en="Started with attainable security certifications and expanded progressively — achieving short-term visibility wins while building long-term positioning in the AWS ecosystem.">취득 난이도 낮은 보안 인증부터 단계적 확장 → 단기 성과와 중장기 포지셔닝 병렬 달성</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action -->
+      <div class="t-section reveal">
+        <div class="t-head">
+          <svg class="t-icon" viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"></polygon></svg>
+          <div><p class="s-eyebrow" style="margin-bottom:0.25rem">Action</p><h3 class="s-title" style="font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.02em;" data-ko="실행" data-en="Execution">실행</h3></div>
+        </div>
+        <div class="action-list">
+          <div class="action-item">
+            <div class="action-hd">
+              <span class="action-n">01</span>
+              <span class="action-ttl" data-ko="AWS 파트너 역량 인증 취득 — 생태계 포지셔닝과 혜택 확보를 위한 로드맵 실행" data-en="AWS Partner Certification — Ecosystem Positioning and Benefit Capture">AWS 파트너 역량 인증 취득 — 생태계 포지셔닝과 혜택 확보를 위한 로드맵 실행</span>
+              <span class="action-contrib" data-ko="기여도 40% · PM" data-en="Contribution 40% · PM">기여도 40% · PM</span>
+            </div>
+            <div class="action-body">
+              <ul>
+                <li data-ko="보안 인증 전수 조사 → 생태계 내 인지도·역량 증명 효과를 기준으로 우선순위 수립. 동시에 취득 시 확보 가능한 Prescriptive MDF·Well-Architected Remediation Credit 등 혜택도 파악해 요건 충족 시 빠짐없이 활용하도록 설계" data-en="Audited all AWS certifications — prioritized by ecosystem visibility and capability recognition value. In parallel, identified all associated benefits (Prescriptive MDF, Well-Architected Remediation Credits, etc.) and structured the roadmap to capture every available benefit once requirements were met">보안 인증 전수 조사 → 생태계 내 인지도·역량 증명 효과를 기준으로 우선순위 수립. 동시에 취득 시 확보 가능한 Prescriptive MDF·Well-Architected Remediation Credit 등 혜택도 파악해 요건 충족 시 빠짐없이 활용하도록 설계</li>
+                <li data-ko="유관 부서(영업·엔지니어·보안관제·컨설팅·홍보) 협업 조율 및 증적 자료 관리" data-en="Coordinated cross-functionally (sales, engineering, security ops, consulting, PR) to gather and manage evidence documentation">유관 부서(영업·엔지니어·보안관제·컨설팅·홍보) 협업 조율 및 증적 자료 관리</li>
+              </ul>
+              <div class="cert-list">
+                <div class="cert-item"><span class="cert-yr">2022</span><span class="cert-dot"></span><span data-ko="AWS WAF Service Delivery Program(SDP) 인증 취득 → Prescriptive MDF unlock" data-en="Earned AWS WAF Service Delivery Program (SDP) → unlocked Prescriptive MDF">AWS WAF Service Delivery Program(SDP) 인증 취득 → Prescriptive MDF unlock</span></div>
+                <div class="cert-item"><span class="cert-yr">2022</span><span class="cert-dot"></span><span data-ko="정보보호 컨설팅·모의해킹 FTR 취득 및 공식 오퍼링 등록" data-en="Completed security consulting &amp; pen-testing FTR (Foundational Technical Review); registered as official AWS offering">정보보호 컨설팅·모의해킹 FTR 취득 및 공식 오퍼링 등록</span></div>
+                <div class="cert-item"><span class="cert-yr">2023</span><span class="cert-dot"></span><span data-ko="AWS Well-Architected Partner 인증 취득 → Well-Architected Remediation Credit 확보" data-en="Earned AWS Well-Architected Partner status → secured Well-Architected Remediation Credits">AWS Well-Architected Partner 인증 취득 → Well-Architected Remediation Credit 확보</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-hd">
+              <span class="action-n">02</span>
+              <span class="action-ttl" data-ko="MDF 활용 콘텐츠·프로모션 실행 → 딜 클로즈" data-en="MDF-Funded Content &amp; Campaigns → Deals Closed">MDF 활용 콘텐츠·프로모션 실행 → 딜 클로즈</span>
+              <span class="action-contrib" data-ko="기여도 90%" data-en="Contribution 90%">기여도 90%</span>
+            </div>
+            <div class="action-body">
+              <ul>
+                <li data-ko="고객 인터뷰 기획·진행, Challenge–Solution–Benefit 구조 기반 멀티포맷 콘텐츠 제작(PDF·영상·기사·뉴스레터·웨비나) — 인증 증적 자료를 마케팅 자산으로 이중 활용" data-en="Planned and conducted customer interviews; produced multi-format content (PDF, video, press, newsletter, webinar) using Challenge–Solution–Benefit structure — repurposing certification evidence as marketing assets">고객 인터뷰 기획·진행, Challenge–Solution–Benefit 구조 기반 멀티포맷 콘텐츠 제작(PDF·영상·기사·뉴스레터·웨비나) — 인증 증적 자료를 마케팅 자산으로 이중 활용</li>
+                <li data-ko="MDF 활용 eDM 기반 콘텐츠 다운로드 이벤트 2회, Well-Architected Review + Remediation 무상 제공 프로모션 기획·운영 → 실제 딜 수주로 연결" data-en="Ran 2 MDF-funded eDM case study download campaigns and a Well-Architected Review + Remediation free-trial promotion — both converted to closed deals">MDF 활용 eDM 기반 콘텐츠 다운로드 이벤트 2회, Well-Architected Review + Remediation 무상 제공 프로모션 기획·운영 → 실제 딜 수주로 연결</li>
+              </ul>
+              <div class="clinks">
+                <a class="clink" href="https://www.ahnlab.com/ko/contents/content-center/pdf/34174" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14,2 14,8 20,8"></polyline></svg><span class="clink-txt"><span data-ko="핀테크 고객사례" data-en="Fintech Case Study">핀테크 고객사례</span><span class="clink-type">Case Study PDF</span></span></a>
+                <a class="clink" href="https://www.ahnlab.com/ko/contents/content-center/34044" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14,2 14,8 20,8"></polyline></svg><span class="clink-txt"><span data-ko="IT·헬스케어 고객사례" data-en="IT &amp; Healthcare Case Study">IT·헬스케어 고객사례</span><span class="clink-type">Case Study PDF</span></span></a>
+                <a class="clink" href="https://www.youtube.com/watch?v=12qnk3J027E" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><polygon points="23,7 16,12 23,17"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg><span class="clink-txt"><span data-ko="IT 개발사 고객사례" data-en="IT Firm Case Study">IT 개발사 고객사례</span><span class="clink-type">Interview Video</span></span></a>
+                <a class="clink" href="https://www.youtube.com/watch?v=iE4DvI8g-tM" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><polygon points="23,7 16,12 23,17"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg><span class="clink-txt"><span data-ko="블록체인 고객사례" data-en="Blockchain Case Study">블록체인 고객사례</span><span class="clink-type">Interview Video</span></span></a>
+                <a class="clink" href="https://www.datanet.co.kr/news/articleView.html?idxno=196829" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8L4 6v14a2 2 0 002 2z"></path><line x1="9" y1="10" x2="15" y2="10"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg><span class="clink-txt"><span data-ko="핀테크 고객사례 기사" data-en="Fintech Case Study Article">핀테크 고객사례 기사</span><span class="clink-type">Press Article</span></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="t-section reveal">
+        <div class="t-head">
+          <svg class="t-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <div><p class="s-eyebrow" style="margin-bottom:0.25rem">Result</p><h3 class="s-title" style="font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.02em;" data-ko="성과" data-en="Outcomes">성과</h3></div>
+        </div>
+        <div class="result-zone">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <div class="stat-n" data-target="2" data-suffix="×">0×</div>
+              <div class="stat-lbl" data-ko="SQL 전환율" data-en="SQL Conversion Rate">SQL 전환율</div>
+              <div class="stat-bar"></div><span class="stat-ctx">~5% → ~10%+</span>
+            </div>
+            <div class="stat-item">
+              <div class="stat-n" data-target="3" data-suffix="×">0×</div>
+              <div class="stat-lbl" data-ko="SQL 건수" data-en="SQL Volume">SQL 건수</div>
+              <div class="stat-bar"></div><span class="stat-ctx" data-ko="avg. 5건 → 15건+" data-en="avg. 5 → 15+ deals/cycle">avg. 5건 → 15건+</span>
+            </div>
+            <div class="stat-item">
+              <div class="stat-n" data-target="3" data-suffix="">0</div>
+              <div class="stat-lbl" data-ko="AWS 파트너 인증" data-en="AWS Certifications">AWS 파트너 인증</div>
+              <div class="stat-bar"></div><span class="stat-ctx">2022 – 2023</span>
+            </div>
+          </div>
+          <p class="result-note" data-ko="기존 단순 혜택 제공 이벤트 대비 / 고객 사례 다운로드 이벤트 기준" data-en="vs. prior single-incentive eDM campaigns / based on case study download event performance">기존 단순 혜택 제공 이벤트 대비 / 고객 사례 다운로드 이벤트 기준</p>
+          <div class="result-cards">
+            <div class="result-card">
+              <p class="result-card-title" data-ko="마케팅 성과" data-en="Marketing Outcomes">마케팅 성과</p>
+              <ul class="result-list">
+                <li data-ko="콘텐츠 다운로드 이벤트 + Well-Architected Review 프로모션, 실제 딜 수주로 연결" data-en="Case study download campaigns + Well-Architected Review promotions converted to actual deals">콘텐츠 다운로드 이벤트 + Well-Architected Review 프로모션, 실제 딜 수주로 연결</li>
+                <li data-ko="제작 사례를 콘텐츠킷으로 구성해 웨비나·뉴스레터·기사 등 복수 채널에 다양한 형태로 활용" data-en="Case studies repackaged as a content kit and deployed across webinars, newsletters, and press articles">제작 사례를 콘텐츠킷으로 구성해 웨비나·뉴스레터·기사 등 복수 채널에 다양한 형태로 활용</li>
+              </ul>
+            </div>
+            <div class="result-card">
+              <p class="result-card-title" data-ko="파트너십 성과" data-en="Partnership Outcomes">파트너십 성과</p>
+              <ul class="result-list">
+                <li data-ko="AWS와 공동 수립한 연간 Business KPI 달성으로 파트너팀 내 신뢰도 확보" data-en="Met jointly set annual Business KPIs with AWS, earning trust and increased engagement from the AWS partner team">AWS와 공동 수립한 연간 Business KPI 달성으로 파트너팀 내 신뢰도 확보</li>
+                <li data-ko="AWS로부터 공동 마케팅·영업 제안받는 수 증가, 파트너 생태계 내 인지도 향상 확인" data-en="Grew inbound co-marketing and co-sell proposals from AWS — confirming increased ecosystem visibility">AWS로부터 공동 마케팅·영업 제안받는 수 증가, 파트너 생태계 내 인지도 향상 확인</li>
+                <li data-ko="MDF 지원 확대 및 웨비나 공동 개최 등 공동 마케팅 추가 진행" data-en="Secured expanded MDF support and co-hosted webinars with AWS">MDF 지원 확대 및 웨비나 공동 개최 등 공동 마케팅 추가 진행</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning -->
+      <div class="t-section reveal">
+        <div class="t-head">
+          <svg class="t-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg>
+          <div><p class="s-eyebrow" style="margin-bottom:0.25rem">Lesson Learned</p><h3 class="s-title" style="font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.02em;" data-ko="회고" data-en="Reflections">회고</h3></div>
+        </div>
+        <div class="learning-list">
+          <div class="learning-item">
+            <span class="learning-num">01</span>
+            <p class="learning-txt"
+               data-ko="<strong>역량을 보유하는 것과 증명하는 것은 다른 문제.</strong> 기술 역량이 있어도 고객과 파트너 생태계에 증명되지 않으면 전달될 수 없었음. 보안 MSP 포지셔닝 시 인증과 레퍼런스를 먼저 확보해야 했던 이유."
+               data-en="<strong>Having capabilities and proving them are two different problems.</strong> Technical depth alone is invisible without certification and references to validate it in the partner ecosystem — that's why securing credentials first was non-negotiable for MSP positioning."><strong>역량을 보유하는 것과 증명하는 것은 다른 문제.</strong> 기술 역량이 있어도 고객과 파트너 생태계에 증명되지 않으면 전달될 수 없었음. 보안 MSP 포지셔닝 시 인증과 레퍼런스를 먼저 확보해야 했던 이유.</p>
+          </div>
+          <div class="learning-item">
+            <span class="learning-num">02</span>
+            <p class="learning-txt"
+               data-ko="<strong>직접 영업만큼 파트너 생태계 포지셔닝도 중요.</strong> 파트너 생태계에서 통하는 방식으로 실력을 검증하고(인증·레퍼런스), 직접 영업과 병행할 때 시장 경쟁력이 빠르게 확보됨."
+               data-en="<strong>Partner ecosystem positioning matters as much as direct sales.</strong> Validating capabilities through certifications and references in the partner channel — combined with direct outreach — accelerated market competitiveness significantly."><strong>직접 영업만큼 파트너 생태계 포지셔닝도 중요.</strong> 파트너 생태계에서 통하는 방식으로 실력을 검증하고(인증·레퍼런스), 직접 영업과 병행할 때 시장 경쟁력이 빠르게 확보됨.</p>
+          </div>
+          <div class="learning-item">
+            <span class="learning-num">03</span>
+            <p class="learning-txt"
+               data-ko="<strong>콘텐츠는 처음부터 자산으로 설계되어야 함.</strong> 인증 증적용으로 제작한 고객 사례가 영업·마케팅·웨비나·기사 등 다양한 목적으로 활용됨. 처음부터 재활용 가능한 구조로 설계하는 것이 효율과 신뢰도를 동시에 확보하는 방법이었음."
+               data-en="<strong>Content must be designed as an asset from the start.</strong> Case studies created for certification evidence were later repurposed across sales, webinars, and press. Designing for reuse from day one maximized both efficiency and content credibility."><strong>콘텐츠는 처음부터 자산으로 설계되어야 함.</strong> 인증 증적용으로 제작한 고객 사례가 영업·마케팅·웨비나·기사 등 다양한 목적으로 활용됨. 처음부터 재활용 가능한 구조로 설계하는 것이 효율과 신뢰도를 동시에 확보하는 방법이었음.</p>
+          </div>
+          <div class="learning-item">
+            <span class="learning-num">04</span>
+            <p class="learning-txt"
+               data-ko="<strong>이해관계자 설득도 전략의 일부.</strong> 즉각적 ROI가 보이지 않는 전략일수록 내부 공감대 형성이 선행되어야 실행 가능. 외부 전략의 완성도만큼, 내부를 움직이는 논리를 설계하는 것도 GTM 실행의 핵심이었음."
+               data-en="<strong>Internal buy-in is part of strategy.</strong> Strategies with a long ROI horizon require internal alignment before external execution. Designing the logic to move stakeholders was just as critical as the GTM strategy itself."><strong>이해관계자 설득도 전략의 일부.</strong> 즉각적 ROI가 보이지 않는 전략일수록 내부 공감대 형성이 선행되어야 실행 가능. 외부 전략의 완성도만큼, 내부를 움직이는 논리를 설계하는 것도 GTM 실행의 핵심이었음.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tab-panel-0 -->
+
+    <!-- ─── TAB 2 ─── -->
+    <div class="tab-panel" id="tab-panel-1">
+
+      <div class="reveal">
+        <div class="proj-meta">
+          <span class="meta-chip">AhnLab CloudMate</span>
+          <span class="meta-chip neutral">2025.02 – 2025.12</span>
+          <span class="meta-chip neutral" data-ko="브랜드 론칭 · GTM 실행" data-en="Brand Launch · GTM Execution">브랜드 론칭 · GTM 실행</span>
+        </div>
+        <h2 class="proj-headline"
+            data-ko="DB 제로에서 시작한<br>신규 AI 솔루션 브랜드 GTM"
+            data-en="Zero-Database Launch:<br>GTM for a <span class='hl'>New AI Security Brand</span>">DB 제로에서 시작한<br>신규 AI 솔루션 브랜드 GTM</h2>
+        <div class="proj-oneliner"
+             data-ko="법인 설립 1년차, 가망 고객 DB가 거의 없는 상태에서 신규 AI 솔루션 브랜드 GTM을 설계하고 처음부터 실행했음."
+             data-en="With virtually no prospect database in year one, built and executed a full GTM motion for two new AI security brands — from positioning and content to events and pipeline.">
+          법인 설립 1년차, 가망 고객 DB가 거의 없는 상태에서 신규 AI 솔루션 브랜드 GTM을 설계하고 처음부터 실행했음.
+        </div>
+      </div>
+
+      <div class="star-block reveal">
+        <div class="star-row">
+          <span class="star-chip">Situation</span>
+          <span class="star-ttl" data-ko="배경 및 문제 정의" data-en="Context & Problem">배경 및 문제 정의</span>
+        </div>
+        <div class="prob-grid">
+          <div class="prob-card">
+            <p class="lbl">Brand</p>
+            <p data-ko="클라우드 MSP 중심 포지셔닝 → AI 기반 보안·운영 솔루션 ISV로 전환 필요. 신규 법인 1년차로 가망 고객 DB 매우 부족" data-en="Pivoting from cloud MSP to AI-driven security and operations ISV — as a company in its first year of operation, with a near-zero prospect database.">클라우드 MSP 중심 포지셔닝 → AI 기반 보안·운영 솔루션 ISV로 전환 필요. 신규 법인 1년차로 가망 고객 DB 매우 부족</p>
+          </div>
+          <div class="prob-card">
+            <p class="lbl">Market</p>
+            <p data-ko="주요 타겟(공공·금융·엔터프라이즈)은 의사결정 구조가 복잡하고 리드 전환까지 장기간 소요 → 초기 브랜드 신뢰 확보가 선행 과제" data-en="Target verticals (public sector, FSI, enterprise) have complex buying cycles and long conversion timelines → establishing brand credibility was the prerequisite.">주요 타겟(공공·금융·엔터프라이즈)은 의사결정 구조가 복잡하고 리드 전환까지 장기간 소요 → 초기 브랜드 신뢰 확보가 선행 과제</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="star-block reveal">
+        <div class="star-row">
+          <span class="star-chip">Task</span>
+          <span class="star-ttl" data-ko="목표 설정" data-en="Goals">목표 설정</span>
+        </div>
+        <div class="flow">
+          <div class="flow-step"><span class="flow-num">Goal 01</span><span class="flow-text" data-ko="DB 확보 및<br>초기 SQL 창출" data-en="Build prospect DB<br>&amp; generate SQLs">DB 확보 및<br>초기 SQL 창출</span></div>
+          <div class="flow-step"><span class="flow-num">Goal 02</span><span class="flow-text" data-ko="브랜드 인지도·<br>신뢰 확보" data-en="Build brand<br>awareness &amp; trust">브랜드 인지도·<br>신뢰 확보</span></div>
+          <div class="flow-step"><span class="flow-num">Goal 03</span><span class="flow-text" data-ko="세일즈 지원<br>자산 구축" data-en="Build sales<br>enablement assets">세일즈 지원<br>자산 구축</span></div>
+        </div>
+      </div>
+
+      <div class="star-block reveal">
+        <div class="star-row">
+          <span class="star-chip">Strategy</span>
+          <span class="star-ttl" data-ko="전략 선택 근거" data-en="Strategic Rationale">전략 선택 근거</span>
+        </div>
+        <div class="rationale">
+          <div class="rat-items">
+            <div class="rat-item"><span class="rat-n">01</span><p data-ko="광고보다 콘텐츠 표준화 및 세일즈 지원 자산 구축 우선 → 브랜드 메시지 일관성 확보 후 영업 현장 활용성 강화" data-en="Prioritized content standardization and sales enablement assets over paid media — securing consistent brand messaging before activating field sales.">광고보다 콘텐츠 표준화 및 세일즈 지원 자산 구축 우선 → 브랜드 메시지 일관성 확보 후 영업 현장 활용성 강화</p></div>
+            <div class="rat-item"><span class="rat-n">02</span><p data-ko="단기 DB 확대를 위해 외부 컨퍼런스·세미나·웨비나 집중 운영 → 타겟 업종별 접점 확보" data-en="Concentrated on external conferences, private seminars, and webinars to rapidly build the prospect database — creating targeted touchpoints by vertical.">단기 DB 확대를 위해 외부 컨퍼런스·세미나·웨비나 집중 운영 → 타겟 업종별 접점 확보</p></div>
+            <div class="rat-item"><span class="rat-n">03</span><p data-ko="영업팀 피드백을 메시지·콘텐츠에 반복 반영 → 현장 적합도를 높이며 캠페인 효율 개선" data-en="Iterated messaging and content based on continuous sales team feedback — improving field relevance and campaign effectiveness over time.">영업팀 피드백을 메시지·콘텐츠에 반복 반영 → 현장 적합도를 높이며 캠페인 효율 개선</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action -->
+      <div class="t-section reveal">
+        <div class="t-head">
+          <svg class="t-icon" viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"></polygon></svg>
+          <div><p class="s-eyebrow" style="margin-bottom:0.25rem">Action</p><h3 class="s-title" style="font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.02em;" data-ko="실행" data-en="Execution">실행</h3></div>
+        </div>
+        <div class="action-list">
+          <div class="action-item">
+            <div class="action-hd">
+              <span class="action-n">01</span>
+              <span class="action-ttl" data-ko="브랜드 자산 및 콘텐츠 제작" data-en="Brand Assets &amp; Content Production">브랜드 자산 및 콘텐츠 제작</span>
+              <span class="action-contrib" data-ko="기여도 70–90%" data-en="Contribution 70–90%">기여도 70–90%</span>
+            </div>
+            <div class="action-body">
+              <ul>
+                <li data-ko="서비스 소개 영상 2편 스토리보드 작성·검수(ACMEi, SecureBridge)" data-en="Wrote and reviewed storyboards for 2 product introduction videos (ACMEi, SecureBridge)">서비스 소개 영상 2편 스토리보드 작성·검수(ACMEi, SecureBridge)</li>
+                <li data-ko="홈페이지 리뉴얼 IA/UX 기획·콘텐츠 작성, 브로셔·백서 제작" data-en="Led website renewal IA/UX planning and content writing; produced brochures and whitepaper — all in-house, no external agency">홈페이지 리뉴얼 IA/UX 기획·콘텐츠 작성, 브로셔·백서 제작</li>
+                <li data-ko="영업 피드백 반영해 메시지 반복 개선" data-en="Iterated messaging continuously based on sales team field feedback">영업 피드백 반영해 메시지 반복 개선</li>
+              </ul>
+              <div class="clinks">
+                <a class="clink" href="https://www.youtube.com/watch?v=3CLljc2dv48" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><polygon points="23,7 16,12 23,17"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg><span class="clink-txt"><span data-ko="ACMEi 서비스 소개" data-en="ACMEi Product Video">ACMEi 서비스 소개</span><span class="clink-type">Product Video</span></span></a>
+                <a class="clink" href="https://www.youtube.com/watch?v=mKTmZdnSzkk" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><polygon points="23,7 16,12 23,17"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg><span class="clink-txt"><span data-ko="SecureBridge 소개" data-en="SecureBridge Product Video">SecureBridge 소개</span><span class="clink-type">Product Video</span></span></a>
+                <a class="clink" href="https://ahnlabcloudmate.com/" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg><span class="clink-txt"><span data-ko="홈페이지 리뉴얼" data-en="Website Renewal">홈페이지 리뉴얼</span><span class="clink-type">Website</span></span></a>
+                <a class="clink" href="https://content.ahnlabcloudmate.com/public/Cw7iy6qv1lhqkpWQhGtTSKBSs8Tw9u9O-1754297193764.pdf" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14,2 14,8 20,8"></polyline></svg><span class="clink-txt"><span data-ko="백서" data-en="Whitepaper">백서</span><span class="clink-type">Whitepaper PDF</span></span></a>
+              </div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-hd">
+              <span class="action-n">02</span>
+              <span class="action-ttl" data-ko="이벤트 운영 및 PR" data-en="Event Execution &amp; PR">이벤트 운영 및 PR</span>
+              <span class="action-contrib" data-ko="기여도 20–40%" data-en="Contribution 20–40%">기여도 20–40%</span>
+            </div>
+            <div class="action-body">
+              <ul>
+                <li data-ko="외부 컨퍼런스 참여(eGISEC, AI Work Summit, AWS FSI Partner Conference 등)" data-en="Participated in external conferences (eGISEC, AI Work Summit, AWS FSI Partner Conference, etc.)">외부 컨퍼런스 참여(eGISEC, AI Work Summit, AWS FSI Partner Conference 등)</li>
+                <li data-ko="금융 고객 프라이빗 세미나(40명·참석률 90%·SQL 2건), AI 보안 웨비나(사전등록 280명·참석률 65%·SQL 5건)" data-en="FSI private seminar (40 attendees, 90% attendance rate, 2 SQLs); AI security webinar (280 registrants, 65% attendance, 5 SQLs)">금융 고객 프라이빗 세미나(40명·참석률 90%·SQL 2건), AI 보안 웨비나(사전등록 280명·참석률 65%·SQL 5건)</li>
+                <li data-ko="보도자료 배포(기사화 평균 20–30건/회), 기획기사·인터뷰 기고" data-en="Produced press releases averaging 20–30 placements per release; contributed feature articles and executive interviews">보도자료 배포(기사화 평균 20–30건/회), 기획기사·인터뷰 기고</li>
+              </ul>
+              <div class="clinks">
+                <a class="clink" href="https://www.fnnews.com/news/202503060929511242" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8L4 6v14a2 2 0 002 2z"></path><line x1="9" y1="10" x2="15" y2="10"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg><span class="clink-txt"><span data-ko="ACMEi 출시 보도" data-en="ACMEi Launch Press">ACMEi 출시 보도</span><span class="clink-type">Press Release</span></span></a>
+                <a class="clink" href="https://byline.network/2025/07/17-483/" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8L4 6v14a2 2 0 002 2z"></path><line x1="9" y1="10" x2="15" y2="10"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg><span class="clink-txt"><span data-ko="기획기사 인터뷰" data-en="Feature Interview">기획기사 인터뷰</span><span class="clink-type">Press Article</span></span></a>
+                <a class="clink" href="https://www.datanet.co.kr/news/articleView.html?idxno=204347" target="_blank"><svg class="clink-ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8L4 6v14a2 2 0 002 2z"></path><line x1="9" y1="10" x2="15" y2="10"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg><span class="clink-txt"><span data-ko="에이전틱 AI 기고" data-en="Agentic AI Article">에이전틱 AI 기고</span><span class="clink-type">Press Article</span></span></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="t-section reveal">
+        <div class="t-head">
+          <svg class="t-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <div><p class="s-eyebrow" style="margin-bottom:0.25rem">Result</p><h3 class="s-title" style="font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.02em;" data-ko="성과" data-en="Outcomes">성과</h3></div>
+        </div>
+        <div class="result-zone">
+          <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="stat-item">
+              <div class="stat-n" data-target="1500" data-suffix="+">0+</div>
+              <div class="stat-lbl" data-ko="누적 DB 확보" data-en="Net-New Contacts">누적 DB 확보</div>
+              <div class="stat-bar"></div><span class="stat-ctx" data-ko="상반기 행사·웨비나 기준" data-en="H1 events &amp; webinars">상반기 행사·웨비나 기준</span>
+            </div>
+            <div class="stat-item">
+              <div class="stat-n" data-target="120" data-suffix="%">0%</div>
+              <div class="stat-lbl" data-ko="SQL 목표 달성률" data-en="SQL Target Attainment">SQL 목표 달성률</div>
+              <div class="stat-bar"></div><span class="stat-ctx" data-ko="상반기 기준" data-en="H1 2025">상반기 기준</span>
+            </div>
+          </div>
+          <p class="result-note" data-ko="상반기 9건 행사·웨비나 운영 기준" data-en="Based on 9 events and webinars run in H1 2025">상반기 9건 행사·웨비나 운영 기준</p>
+          <div class="result-cards">
+            <div class="result-card">
+              <p class="result-card-title" data-ko="브랜드 자산 성과" data-en="Brand &amp; Enablement Outcomes">브랜드 자산 성과</p>
+              <ul class="result-list">
+                <li data-ko="통합 세일즈킷·디지털 자산 구축 → 영업 현장 활용성 강화" data-en="Built unified sales kit and digital asset library — adopted by field sales team">통합 세일즈킷·디지털 자산 구축 → 영업 현장 활용성 강화</li>
+                <li data-ko="보도자료 배포 → 국내 주요 언론 다수 게재로 브랜드 인지도 제고" data-en="Press releases placed in major Korean tech media, lifting brand recognition in target verticals">보도자료 배포 → 국내 주요 언론 다수 게재로 브랜드 인지도 제고</li>
+              </ul>
+            </div>
+            <div class="result-card">
+              <p class="result-card-title" data-ko="이벤트·리드 성과" data-en="Event &amp; Pipeline Outcomes">이벤트·리드 성과</p>
+              <ul class="result-list">
+                <li data-ko="상반기 9건 행사 운영으로 단기간 내 타겟 접점 확보" data-en="9 events in H1 built rapid targeted touchpoints across key verticals">상반기 9건 행사 운영으로 단기간 내 타겟 접점 확보</li>
+                <li data-ko="웨비나·세미나 통해 SQL 직접 발굴 및 파이프라인 형성" data-en="Directly sourced SQLs and formed early pipeline through webinars and private seminars">웨비나·세미나 통해 SQL 직접 발굴 및 파이프라인 형성</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning -->
+      <div class="t-section reveal">
+        <div class="t-head">
+          <svg class="t-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg>
+          <div><p class="s-eyebrow" style="margin-bottom:0.25rem">Lesson Learned</p><h3 class="s-title" style="font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.02em;" data-ko="회고" data-en="Reflections">회고</h3></div>
+        </div>
+        <div class="learning-list">
+          <div class="learning-item">
+            <span class="learning-num">01</span>
+            <p class="learning-txt"
+               data-ko="<strong>초기 B2B 론칭에서 광고보다 콘텐츠 신뢰가 먼저.</strong> 디지털 광고·소규모 전시 부스만으로는 리드 전환에 한계가 명확했음. 브랜드 메시지·신뢰 기반 콘텐츠 정비가 초기 단계에 더 효과적이었음."
+               data-en="<strong>Content credibility precedes paid media in early-stage B2B.</strong> Digital ads and small exhibition booths hit clear limits on conversion. Establishing credible brand messaging first proved far more effective in driving qualified leads."><strong>초기 B2B 론칭에서 광고보다 콘텐츠 신뢰가 먼저.</strong> 디지털 광고·소규모 전시 부스만으로는 리드 전환에 한계가 명확했음. 브랜드 메시지·신뢰 기반 콘텐츠 정비가 초기 단계에 더 효과적이었음.</p>
+          </div>
+          <div class="learning-item">
+            <span class="learning-num">02</span>
+            <p class="learning-txt"
+               data-ko="<strong>타겟·비즈니스 모델에 따라 유효한 GTM 방식이 다름.</strong> SMB MSP는 프로모션 효과가 있었으나, 공공·엔터프라이즈 솔루션은 프로모션보다 영업 제안 중심이 더 유효했음. 세그먼트별 접근 방식의 차별화가 중요함을 확인."
+               data-en="<strong>Effective GTM motion varies by segment and business model.</strong> Promotions worked for SMB MSP, but public sector and enterprise required a sales-led approach. Differentiating tactics by segment was essential — not a one-size GTM."><strong>타겟·비즈니스 모델에 따라 유효한 GTM 방식이 다름.</strong> SMB MSP는 프로모션 효과가 있었으나, 공공·엔터프라이즈 솔루션은 프로모션보다 영업 제안 중심이 더 유효했음. 세그먼트별 접근 방식의 차별화가 중요함을 확인.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tab-panel-1 -->
+
+    <!-- ─── TAB 3 ─── -->
+    <div class="tab-panel" id="tab-panel-2">
+
+      <div class="reveal">
+        <div class="proj-meta">
+          <span class="meta-chip">AhnLab · AhnLab CloudMate</span>
+          <span class="meta-chip neutral">2022.10 – 2025.12</span>
+          <span class="meta-chip neutral" data-ko="웹사이트 기획 · 전환율 개선" data-en="Website Planning · Conversion Uplift">웹사이트 기획 · 전환율 개선</span>
+        </div>
+        <h2 class="proj-headline"
+            data-ko="홍보 자율성부터 전환율까지,<br>홈페이지를 영업 채널로 만들기"
+            data-en="From Promotional Freedom<br>to <span class='hl'>6× Conversion</span>">홍보 자율성부터 전환율까지,<br>홈페이지를 영업 채널로 만들기</h2>
+        <div class="proj-oneliner"
+             data-ko="MSP 서비스 홍보를 위한 별도 홈페이지 최초 구축부터, 리브랜딩에 맞춘 전면 콘텐츠 개편까지 — IA 설계·UX 기획·콘텐츠 작성을 주도하며 홈페이지를 단순 홍보 채널에서 세일즈 자산으로 전환했음."
+             data-en="From building the MSP division's first dedicated website from scratch to a full rebrand overhaul — led IA design, UX planning, and content writing to transform the site from a static brochure into a sales asset that converts.">
+          MSP 서비스 홍보를 위한 별도 홈페이지 최초 구축부터, 리브랜딩에 맞춘 전면 콘텐츠 개편까지 — IA 설계·UX 기획·콘텐츠 작성을 주도하며 홈페이지를 단순 홍보 채널에서 세일즈 자산으로 전환했음.
+        </div>
+      </div>
+
+      <div class="star-block reveal">
+        <div class="star-row">
+          <span class="star-chip">Situation</span>
+          <span class="star-ttl" data-ko="배경 및 문제 정의" data-en="Context & Problem">배경 및 문제 정의</span>
+        </div>
+        <div class="prob-grid" style="grid-template-columns: 1fr;">
+          <div class="prob-card">
+            <p class="lbl" data-ko="① 최초 구축 (2022.10)" data-en="① Initial Build (2022.10)">① 최초 구축 (2022.10)</p>
+            <p data-ko="안랩 본사 홈페이지는 파트너 서비스·프로모션 소개가 원칙적으로 불가. MSP 사업 특성상 클라우드 플랫폼·파트너 역량·프로모션 홍보가 필요했으나 독립된 채널이 없었음." data-en="The parent company's website prohibited partner service and promotion content by policy. The MSP business needed a channel to showcase cloud platform capabilities and CSP co-promotions — but had no independent web presence.">안랩 본사 홈페이지는 파트너 서비스·프로모션 소개가 원칙적으로 불가. MSP 사업 특성상 클라우드 플랫폼·파트너 역량·프로모션 홍보가 필요했으나 독립된 채널이 없었음.</p>
+          </div>
+          <div class="prob-card">
+            <p class="lbl" data-ko="② 유지보수·고도화 (2023~2024)" data-en="② Maintenance &amp; Enhancement (2023–2024)">② 유지보수·고도화 (2023~2024)</p>
+            <p data-ko="MSP 서비스가 ISMS-P 인증 심사 대상에 포함되면서 홈페이지도 심사 요건 충족이 필요. CSP사의 서비스·이벤트 노출 요청이 늘었으나, 외주 정적 페이지 구조로는 빠른 대응에 한계." data-en="MSP services fell under ISMS-P certification scope, requiring the website to meet compliance standards. Growing CSP content update requests exposed the limitations of the static, agency-dependent architecture.">MSP 서비스가 ISMS-P 인증 심사 대상에 포함되면서 홈페이지도 심사 요건 충족이 필요. CSP사의 서비스·이벤트 노출 요청이 늘었으나, 외주 정적 페이지 구조로는 빠른 대응에 한계.</p>
+          </div>
+          <div class="prob-card">
+            <p class="lbl" data-ko="③ 리브랜딩·콘텐츠 리뉴얼 (2024~2025)" data-en="③ Rebrand &amp; Content Renewal (2024–2025)">③ 리브랜딩·콘텐츠 리뉴얼 (2024~2025)</p>
+            <p data-ko="2024.07 안랩클라우드메이트 출범, 2025.02 MSP → AI ISV 리포지셔닝 결정. 기존 사이트맵과 콘텐츠로는 새 브랜드 정체성·서비스 메시지 전달 불가." data-en="AhnLab CloudMate launched in July 2024; MSP → AI ISV repositioning decided in February 2025. Existing sitemap and content could no longer carry the new brand identity and service messaging.">2024.07 안랩클라우드메이트 출범, 2025.02 MSP → AI ISV 리포지셔닝 결정. 기존 사이트맵과 콘텐츠로는 새 브랜드 정체성·서비스 메시지 전달 불가.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="star-block reveal">
+        <div class="star-row">
+          <span class="star-chip">Task</span>
+          <span class="star-ttl" data-ko="목표 설정" data-en="Goals">목표 설정</span>
+        </div>
+        <div class="flow">
+          <div class="flow-step"><span class="flow-num">Goal 01</span><span class="flow-text" data-ko="홍보 자율성 확보<br>및 인증 요건 충족" data-en="Secure promotional<br>independence &amp; compliance">홍보 자율성 확보<br>및 인증 요건 충족</span></div>
+          <div class="flow-step"><span class="flow-num">Goal 02</span><span class="flow-text" data-ko="운영 효율화 및<br>CSP 대응 속도 향상" data-en="Improve ops efficiency<br>&amp; CSP response speed">운영 효율화 및<br>CSP 대응 속도 향상</span></div>
+          <div class="flow-step"><span class="flow-num">Goal 03</span><span class="flow-text" data-ko="세일즈 채널 전환<br>및 전환율 개선" data-en="Transform site into<br>a sales channel">세일즈 채널 전환<br>및 전환율 개선</span></div>
+        </div>
+      </div>
+
+      <div class="star-block reveal">
+        <div class="star-row">
+          <span class="star-chip">Strategy</span>
+          <span class="star-ttl" data-ko="전략 선택 근거" data-en="Strategic Rationale">전략 선택 근거</span>
+        </div>
+        <div class="rationale">
+          <div class="rat-items">
+            <div class="rat-item"><span class="rat-n">01</span><p data-ko="구축 초기에는 홍보 자율성 확보가 우선 — 본사 채널과 분리된 독립 홈페이지로 파트너·프로모션 정보를 자유롭게 운영할 수 있는 구조 확보." data-en="At launch, securing promotional autonomy was the priority — an independent site separated from the parent company gave the MSP team freedom to manage partner content and promotions directly.">구축 초기에는 홍보 자율성 확보가 우선 — 본사 채널과 분리된 독립 홈페이지로 파트너·프로모션 정보를 자유롭게 운영할 수 있는 구조 확보.</p></div>
+            <div class="rat-item"><span class="rat-n">02</span><p data-ko="Admin 고도화를 통해 컴플라이언스 대응(ISMS-P)과 운영 효율을 동시에 개선 — 외주 의존도를 낮추고 내부에서 콘텐츠를 직접 관리할 수 있는 구조로 전환." data-en="CMS/Admin enhancement simultaneously addressed ISMS-P compliance and operational efficiency — reducing agency dependency and enabling in-house content management.">Admin 고도화를 통해 컴플라이언스 대응(ISMS-P)과 운영 효율을 동시에 개선 — 외주 의존도를 낮추고 내부에서 콘텐츠를 직접 관리할 수 있는 구조로 전환.</p></div>
+            <div class="rat-item"><span class="rat-n">03</span><p data-ko="리브랜딩 시 단순 정보 전달이 아닌 세일즈킷으로 활용 가능한 구조로 설계 — CTA·문의 UX 개선, SEO 강화(llms.txt 적용)로 유입부터 전환까지 연결." data-en="For the rebrand, designed the site as a sales kit rather than a brochure — CTA and inquiry UX optimization, plus SEO enhancements (llms.txt) to connect inbound traffic to conversion.">리브랜딩 시 단순 정보 전달이 아닌 세일즈킷으로 활용 가능한 구조로 설계 — CTA·문의 UX 개선, SEO 강화(llms.txt 적용)로 유입부터 전환까지 연결.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action -->
+      <div class="t-section reveal">
+        <div class="t-head">
+          <svg class="t-icon" viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"></polygon></svg>
+          <div><p class="s-eyebrow" style="margin-bottom:0.25rem">Action</p><h3 class="s-title" style="font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.02em;" data-ko="실행" data-en="Execution">실행</h3></div>
+        </div>
+        <div class="action-list">
+          <div class="action-item">
+            <div class="action-hd">
+              <span class="action-n">01</span>
+              <span class="action-ttl" data-ko="IA 설계 및 UX·콘텐츠 기획" data-en="IA Design &amp; UX / Content Planning">IA 설계 및 UX·콘텐츠 기획</span>
+              <span class="action-contrib" data-ko="기여도 80% · IA 설계 / UX 기획 / 콘텐츠 작성 / PM" data-en="Contribution 80% · IA / UX / Content / PM">기여도 80% · IA 설계 / UX 기획 / 콘텐츠 작성 / PM</span>
+            </div>
+            <div class="action-body">
+              <ul>
+                <li data-ko="사이트맵 설계, 페이지별 UI/UX 기획 및 콘텐츠 작성·QA" data-en="Designed sitemap, planned page-level UI/UX, and wrote and quality-checked all page content">사이트맵 설계, 페이지별 UI/UX 기획 및 콘텐츠 작성·QA</li>
+                <li data-ko="리브랜딩 시 세일즈킷으로 활용 가능한 페이지 구조 설계" data-en="Designed page architecture to function as a sales kit during and after rebrand">리브랜딩 시 세일즈킷으로 활용 가능한 페이지 구조 설계</li>
+                <li data-ko="고객 문의 UX 개선 — 문의 절차 4단계 → 2단계 간소화, CTA 구조 최적화" data-en="Simplified inquiry flow from 4 steps to 2; restructured CTA placement and copy">고객 문의 UX 개선 — 문의 절차 4단계 → 2단계 간소화, CTA 구조 최적화</li>
+                <li data-ko="SEO 강화 (llms.txt 적용)" data-en="Strengthened SEO including llms.txt implementation">SEO 강화 (llms.txt 적용)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="action-hd">
+              <span class="action-n">02</span>
+              <span class="action-ttl" data-ko="이해관계자 조율 및 운영 관리" data-en="Stakeholder Coordination &amp; Operations">이해관계자 조율 및 운영 관리</span>
+            </div>
+            <div class="action-body">
+              <ul>
+                <li data-ko="외주 개발사 커뮤니케이션, 일정 관리 및 내부 유관 부서 협업 조율" data-en="Managed dev agency communication, project scheduling, and internal cross-functional coordination">외주 개발사 커뮤니케이션, 일정 관리 및 내부 유관 부서 협업 조율</li>
+                <li data-ko="CSP(AWS·NCP 등) 검토 요청 대응 및 반영" data-en="Responded to and implemented CSP (AWS, NCP) content review requests">CSP(AWS·NCP 등) 검토 요청 대응 및 반영</li>
+                <li data-ko="ISMS-P 인증 심사 대응 — 홈페이지 운영 요건 충족을 위한 Admin 고도화 기획 참여" data-en="Contributed to ISMS-P certification response — participated in CMS/Admin enhancement planning to meet website operation requirements">ISMS-P 인증 심사 대응 — 홈페이지 운영 요건 충족을 위한 Admin 고도화 기획 참여</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="t-section reveal">
+        <div class="t-head">
+          <svg class="t-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <div><p class="s-eyebrow" style="margin-bottom:0.25rem">Result</p><h3 class="s-title" style="font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.02em;" data-ko="성과" data-en="Outcomes">성과</h3></div>
+        </div>
+        <div class="result-zone">
+          <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="stat-item">
+              <div class="stat-n" data-target="41" data-suffix="%">0%</div>
+              <div class="stat-lbl" data-ko="유효 문의 증가" data-en="Qualified Inquiry Growth">유효 문의 증가</div>
+              <div class="stat-bar"></div><span class="stat-ctx" data-ko="광고 미집행 상태 기준" data-en="Zero paid media">광고 미집행 상태 기준</span>
+            </div>
+            <div class="stat-item">
+              <div class="stat-n" data-target="6" data-suffix="×">0×</div>
+              <div class="stat-lbl" data-ko="문의 전환율 향상" data-en="Inquiry Conversion Uplift">문의 전환율 향상</div>
+              <div class="stat-bar"></div><span class="stat-ctx" data-ko="UX·CTA 개선만으로 달성" data-en="UX &amp; CTA redesign only">UX·CTA 개선만으로 달성</span>
+            </div>
+          </div>
+          <div class="result-cards">
+            <div class="result-card">
+              <p class="result-card-title" data-ko="전환율 성과" data-en="Conversion Outcomes">전환율 성과</p>
+              <ul class="result-list">
+                <li data-ko="광고 미집행 상태에서도 유효 문의 41% 증가" data-en="41% increase in qualified inquiries with zero paid advertising">광고 미집행 상태에서도 유효 문의 41% 증가</li>
+                <li data-ko="고객 문의 전환율 6배 향상 (UX·CTA 개선만으로 달성)" data-en="6× conversion improvement achieved through UX and CTA redesign alone">고객 문의 전환율 6배 향상 (UX·CTA 개선만으로 달성)</li>
+                <li data-ko="영업팀 피드백: 홈페이지가 세일즈킷으로 실제 활용됨" data-en="Sales team feedback confirmed website is actively used as a sales kit in the field">영업팀 피드백: 홈페이지가 세일즈킷으로 실제 활용됨</li>
+              </ul>
+            </div>
+            <div class="result-card">
+              <p class="result-card-title" data-ko="운영·인증 성과" data-en="Operations &amp; Compliance Outcomes">운영·인증 성과</p>
+              <ul class="result-list">
+                <li data-ko="ISMS-P 인증 심사 통과" data-en="Passed ISMS-P certification audit">ISMS-P 인증 심사 통과</li>
+                <li data-ko="Admin 고도화로 CSP 요청 대응 속도 및 콘텐츠 운영 효율 향상" data-en="CMS/Admin enhancement accelerated CSP response times and improved content operations efficiency">Admin 고도화로 CSP 요청 대응 속도 및 콘텐츠 운영 효율 향상</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning -->
+      <div class="t-section reveal">
+        <div class="t-head">
+          <svg class="t-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg>
+          <div><p class="s-eyebrow" style="margin-bottom:0.25rem">Lesson Learned</p><h3 class="s-title" style="font-size:clamp(24px,3.2vw,34px); letter-spacing:-0.02em;" data-ko="회고" data-en="Reflections">회고</h3></div>
+        </div>
+        <div class="learning-list">
+          <div class="learning-item">
+            <span class="learning-num">01</span>
+            <p class="learning-txt"
+               data-ko="<strong>홈페이지 구축은 개발만큼 이해관계자 조율이 중요한 프로젝트.</strong> 구매·보안·CSP 벤더·외주 개발사·내부 부서까지 커뮤니케이션 설계가 일정과 품질을 좌우했음."
+               data-en="<strong>Website builds are as much a stakeholder management project as a development one.</strong> Communication design across procurement, security, CSP vendors, the dev agency, and internal teams was the real driver of schedule and quality."><strong>홈페이지 구축은 개발만큼 이해관계자 조율이 중요한 프로젝트.</strong> 구매·보안·CSP 벤더·외주 개발사·내부 부서까지 커뮤니케이션 설계가 일정과 품질을 좌우했음.</p>
+          </div>
+          <div class="learning-item">
+            <span class="learning-num">02</span>
+            <p class="learning-txt"
+               data-ko="<strong>Admin 고도화는 컴플라이언스와 운영 효율을 동시에 개선하는 방향이었음.</strong> ISMS-P 요건 충족을 위한 Admin 고도화가 내부 운영 속도 향상으로도 연결됨."
+               data-en="<strong>CMS/Admin investment solved compliance and operational efficiency simultaneously.</strong> Enhancements made for ISMS-P requirements directly translated into faster internal content operations."><strong>Admin 고도화는 컴플라이언스와 운영 효율을 동시에 개선하는 방향이었음.</strong> ISMS-P 요건 충족을 위한 Admin 고도화가 내부 운영 속도 향상으로도 연결됨.</p>
+          </div>
+          <div class="learning-item">
+            <span class="learning-num">03</span>
+            <p class="learning-txt"
+               data-ko="<strong>홈페이지는 브랜드 채널인 동시에 영업 채널.</strong> 리브랜딩 과정에서 홈페이지를 세일즈킷으로 설계했을 때, 영업팀의 실제 활용도가 눈에 띄게 달라졌음."
+               data-en="<strong>The website is both a brand channel and a sales channel.</strong> When the site was redesigned as a sales kit during the rebrand, the sales team's actual usage noticeably increased."><strong>홈페이지는 브랜드 채널인 동시에 영업 채널.</strong> 리브랜딩 과정에서 홈페이지를 세일즈킷으로 설계했을 때, 영업팀의 실제 활용도가 눈에 띄게 달라졌음.</p>
+          </div>
+          <div class="learning-item">
+            <span class="learning-num">04</span>
+            <p class="learning-txt"
+               data-ko="<strong>UX·CTA 개선만으로도 전환율은 바뀜.</strong> 광고 없이 구조와 흐름을 바꾸는 것만으로 유효 문의 41% 증가를 만들어냈음. B2B에서도 웹 전환 설계의 영향력은 작지 않았음."
+               data-en="<strong>UX and CTA redesign alone moves conversion.</strong> Changing structure and flow — without a single ad spend — produced 41% more qualified inquiries. Web conversion design has meaningful leverage even in B2B."><strong>UX·CTA 개선만으로도 전환율은 바뀜.</strong> 광고 없이 구조와 흐름을 바꾸는 것만으로 유효 문의 41% 증가를 만들어냈음. B2B에서도 웹 전환 설계의 영향력은 작지 않았음.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tab-panel-2 -->
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Dasom Kang · B2B Marketing &amp; GTM · 2026</p>
+  <p style="margin-top:0.25rem" data-ko="강다솜 포트폴리오" data-en="Dasom Kang · Portfolio">강다솜 포트폴리오</p>
+</footer>
+
+<script>
+  /* ── LANGUAGE SWITCH ─────────────────────────────── */
+  const LANG_KEY = 'portfolio-lang';
+  let currentLang = localStorage.getItem(LANG_KEY) || 'ko';
+
+  function switchLang(lang) {
+    if (lang === currentLang) return;
+    currentLang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    applyLang(lang);
+  }
+
+  function applyLang(lang) {
+    // html lang attribute
+    document.getElementById('html-root').lang = lang;
+
+    // page title
+    document.getElementById('page-title').textContent =
+      lang === 'ko' ? '강다솜 | B2B Marketing & GTM' : 'Dasom Kang | B2B Marketing & GTM';
+
+    // toggle button states
+    document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ko').setAttribute('aria-pressed', lang === 'ko');
+    document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en');
+
+    // all elements with data-ko / data-en
+    document.querySelectorAll('[data-ko][data-en]').forEach(el => {
+      const raw = el.getAttribute('data-' + lang);
+      // Hide element if translation is intentionally empty
+      if (raw === '') {
+        el.style.display = 'none';
+        return;
+      }
+      el.style.display = '';
+      // Use innerHTML to support <strong>, <br>, <span> tags in translations
+      el.innerHTML = raw;
+    });
+  }
+
+  // Apply on load
+  applyLang(currentLang);
+
+  /* Tab switching with slide direction */
+  let currentTabIdx = 0;
+  function switchTab(idx) {
+    if (idx === currentTabIdx) return;
+    const direction = idx > currentTabIdx ? 'right' : 'left';
+    const oldPanel = document.querySelector(`#tab-panel-${currentTabIdx}`);
+    const newPanel = document.querySelector(`#tab-panel-${idx}`);
+    if (oldPanel) oldPanel.classList.remove('active');
+    if (newPanel) {
+      newPanel.classList.add('active');
+      newPanel.classList.remove('slide-in-right', 'slide-in-left');
+      void newPanel.offsetWidth;
+      newPanel.classList.add(`slide-in-${direction}`);
+    }
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    currentTabIdx = idx;
+    const band = document.querySelector('.kp-band');
+    if (band) window.scrollTo({ top: band.getBoundingClientRect().top + window.scrollY - 62, behavior: 'smooth' });
+    document.querySelectorAll(`#tab-panel-${idx} .reveal`).forEach(el => {
+      if (!el.classList.contains('visible')) revealObs.observe(el);
+    });
+    document.querySelectorAll(`#tab-panel-${idx} .stat-n[data-target]`).forEach(el => {
+      el.textContent = '0' + (el.dataset.suffix || '');
+      countObs.observe(el);
+    });
+    // Re-trigger stat bars
+    document.querySelectorAll(`#tab-panel-${idx} .stat-item`).forEach(el => {
+      el.classList.remove('bar-filled');
+      setTimeout(() => el.classList.add('bar-filled'), 800);
+    });
+  }
+
+  /* Nav scroll + progress bar + active section */
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 60;
+    document.getElementById('nav').classList.toggle('scrolled', scrolled);
+    // Progress bar
+    const progress = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    document.getElementById('scrollProgress').style.width = (Math.min(progress,1)*100) + '%';
+    // Active nav link
+    const sections = [['experience', '경력'], ['projects', '프로젝트']];
+    sections.forEach(([id]) => {
+      const el = document.getElementById(id);
+      const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+      if (!el || !link) return;
+      const rect = el.getBoundingClientRect();
+      link.classList.toggle('active', rect.top <= 80 && rect.bottom > 80);
+    });
+  });
+
+  /* Reveal on scroll */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* Count-up */
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      const dur = target > 50 ? 1600 : 900;
+      const t0 = performance.now();
+      const step = now => {
+        const p = Math.min((now - t0) / dur, 1);
+        const v = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * v) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      countObs.unobserve(el);
+      // Fill bar
+      const statItem = el.closest('.stat-item');
+      if (statItem) setTimeout(() => statItem.classList.add('bar-filled'), 200);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-n[data-target]').forEach(el => countObs.observe(el));
+</script>
+</body>
+</html>
